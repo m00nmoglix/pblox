@@ -1,0 +1,32 @@
+{
+  "goat": {
+    "visits": 186,
+    "favorites": [
+      "Fernando_azuerka",
+      "m00nlixx"
+    ],
+    "likes": [
+      "m00nlixx",
+      "miejfdisbddjd028",
+      "KITK4T",
+      "Fernando_azuerka"
+    ],
+    "dislikes": [
+      "nzxt"
+    ],
+    "created": "11/26/2026",
+    "updated": "12/02/2026",
+    "serverSize": 22
+  },
+  "sword": {
+    "visits": 37,
+    "favorites": [],
+    "likes": [
+      "m00nlixx"
+    ],
+    "dislikes": [],
+    "created": "12/03/2026",
+    "updated": "12/03/2026",
+    "serverSize": 24
+  }
+}

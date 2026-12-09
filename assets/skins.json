@@ -1,0 +1,43 @@
+{
+ "skins": [
+  {
+   "id": "BOTTemplate",
+   "name": "BOTTemplate",
+   "capturedAt": "2026-11-26T10:32:14Z",
+   "bodyColors": {
+    "Head": [
+     163,
+     162,
+     165
+    ],
+    "Torso": [
+     163,
+     162,
+     165
+    ],
+    "LeftArm": [
+     163,
+     162,
+     165
+    ],
+    "RightArm": [
+     163,
+     162,
+     165
+    ],
+    "LeftLeg": [
+     163,
+     162,
+     165
+    ],
+    "RightLeg": [
+     163,
+     162,
+     165
+    ]
+   },
+   "accessories": [],
+   "characterMeshes": []
+  }
+ ]
+}

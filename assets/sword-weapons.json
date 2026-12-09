@@ -1,0 +1,450 @@
+{
+  "Sword": {
+    "id": "Sword",
+    "name": "Classic Sword",
+    "price": 0,
+    "desc": "Standard Linked Sword",
+    "slashDamage": 12,
+    "lungeDamage": 18,
+    "cooldown": 0.42,
+    "color": [
+      99,
+      95,
+      98
+    ],
+    "mat": "Plastic",
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "effect": null,
+    "handle": {
+      "tr": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "texId": "rbxasset://textures/SwordTexture.png",
+      "col": [
+        99,
+        95,
+        98
+      ],
+      "mat": "Plastic",
+      "meshId": "rbxasset://fonts/sword.mesh",
+      "size": [
+        1,
+        0.8,
+        4
+      ]
+    },
+    "grip": [
+      0,
+      0,
+      -1.5,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "Katana": {
+    "id": "Katana",
+    "name": "Katana",
+    "price": 31250,
+    "desc": "A sharp and fast sword",
+    "slashDamage": 24,
+    "lungeDamage": 32,
+    "cooldown": 0.28,
+    "color": [
+      180,
+      190,
+      210
+    ],
+    "mat": "Metal",
+    "scale": [
+      0.85,
+      1.25,
+      0.85
+    ],
+    "effect": "fast",
+    "handle": {
+      "tr": 0,
+      "scale": [
+        1.7,
+        1.7,
+        1.7
+      ],
+      "texId": "11442524",
+      "col": [
+        99,
+        95,
+        98
+      ],
+      "mat": "Plastic",
+      "meshId": "11442510",
+      "size": [
+        1,
+        0.8,
+        4
+      ]
+    },
+    "grip": [
+      0,
+      0,
+      -1.5,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "SwordOfLight": {
+    "id": "SwordOfLight",
+    "name": "Sword Of Light",
+    "price": 32500,
+    "desc": "A heavy and powerful blade",
+    "slashDamage": 28,
+    "lungeDamage": 38,
+    "cooldown": 0.5,
+    "color": [
+      255,
+      240,
+      160
+    ],
+    "mat": "Neon",
+    "scale": [
+      1.15,
+      1.2,
+      1.15
+    ],
+    "effect": "armorPen",
+    "handle": {
+      "tr": 0,
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "texId": "77403631",
+      "col": [
+        99,
+        95,
+        98
+      ],
+      "mat": "Plastic",
+      "meshId": "77403584",
+      "size": [
+        0.55,
+        0.3,
+        4.62
+      ]
+    },
+    "grip": [
+      0,
+      0,
+      -2,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "FlameSword": {
+    "id": "FlameSword",
+    "name": "Flame Sword",
+    "price": 37500,
+    "desc": "A blazing sword engulfed in flames",
+    "slashDamage": 24,
+    "lungeDamage": 32,
+    "cooldown": 0.42,
+    "color": [
+      255,
+      105,
+      30
+    ],
+    "mat": "Neon",
+    "scale": [
+      1.05,
+      1.05,
+      1.05
+    ],
+    "effect": "burn",
+    "handle": {
+      "tr": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "texId": "rbxasset://textures/SwordTexture.png",
+      "col": [
+        255,
+        105,
+        30
+      ],
+      "mat": "Neon",
+      "meshId": "rbxasset://fonts/sword.mesh",
+      "size": [
+        1,
+        0.8,
+        4
+      ]
+    },
+    "grip": [
+      0,
+      0,
+      -1.5,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "PoisonSword": {
+    "id": "PoisonSword",
+    "name": "Poison Sword",
+    "price": 40000,
+    "desc": "A venomous blade that poisons and slows enemies",
+    "slashDamage": 18,
+    "lungeDamage": 24,
+    "cooldown": 0.42,
+    "color": [
+      64,
+      32,
+      96
+    ],
+    "mat": "Neon",
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "effect": "poison",
+    "handle": {
+      "tr": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "texId": "rbxasset://textures/SwordTexture.png",
+      "col": [
+        64,
+        32,
+        96
+      ],
+      "mat": "Neon",
+      "meshId": "rbxasset://fonts/sword.mesh",
+      "size": [
+        1,
+        0.8,
+        4
+      ]
+    },
+    "grip": [
+      0,
+      0,
+      -1.5,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "FrostSword": {
+    "id": "FrostSword",
+    "name": "Frost Sword",
+    "price": 50000,
+    "desc": "An icy blade that freezes and slows enemies on hit",
+    "slashDamage": 24,
+    "lungeDamage": 32,
+    "cooldown": 0.42,
+    "color": [
+      140,
+      215,
+      255
+    ],
+    "mat": "Ice",
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "effect": "frost",
+    "handle": {
+      "tr": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "texId": "rbxasset://textures/SwordTexture.png",
+      "col": [
+        140,
+        215,
+        255
+      ],
+      "mat": "Ice",
+      "meshId": "rbxasset://fonts/sword.mesh",
+      "size": [
+        1,
+        0.8,
+        4
+      ]
+    },
+    "grip": [
+      0,
+      0,
+      -1.5,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "VoidSword": {
+    "id": "VoidSword",
+    "name": "Void Sword",
+    "price": 65000,
+    "desc": "A void blade that steals life with every strike",
+    "slashDamage": 24,
+    "lungeDamage": 32,
+    "cooldown": 0.42,
+    "color": [
+      80,
+      30,
+      140
+    ],
+    "mat": "Neon",
+    "scale": [
+      1.05,
+      1.1,
+      1.05
+    ],
+    "effect": "lifesteal",
+    "handle": {
+      "tr": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "texId": "rbxasset://textures/SwordTexture.png",
+      "col": [
+        80,
+        30,
+        140
+      ],
+      "mat": "Neon",
+      "meshId": "rbxasset://fonts/sword.mesh",
+      "size": [
+        1,
+        0.8,
+        4
+      ]
+    },
+    "grip": [
+      0,
+      0,
+      -1.5,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "OverseerSword": {
+    "id": "OverseerSword",
+    "name": "Overseer Sword",
+    "price": 75000,
+    "desc": "A dark blade infused with the power of the Overseer",
+    "slashDamage": 30,
+    "lungeDamage": 40,
+    "cooldown": 0.44,
+    "color": [
+      35,
+      95,
+      45
+    ],
+    "mat": "Slate",
+    "scale": [
+      1.1,
+      1.3,
+      1.1
+    ],
+    "effect": "overseer",
+    "handle": {
+      "tr": 0,
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "texId": "250727362",
+      "col": [
+        17,
+        17,
+        17
+      ],
+      "mat": "Slate",
+      "meshId": "94840342",
+      "size": [
+        0.26,
+        5.24,
+        0.64
+      ]
+    },
+    "grip": [
+      0,
+      -2,
+      0.1,
+      0.954,
+      0,
+      0.298,
+      0,
+      1,
+      0,
+      -0.298,
+      0,
+      0.954
+    ]
+  }
+}

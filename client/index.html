@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ru" data-surface="portal">
+
+<head>
+  <base href="/" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PornBlox</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #070a14;
+      color: #eef3ff;
+    }
+
+    html[data-surface="portal"] body> :not(#rbxPortal):not(script) {
+      display: none !important;
+    }
+
+    html[data-surface="place-loading"] body> :not(#rbxPlaceLoader):not(script) {
+      display: none !important;
+    }
+  </style>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <canvas id="stage"></canvas>
+  <div class="cum-aura" id="cumAura"></div>
+
+  <div class="rbx-loader is-hidden" id="rbxPlaceLoader">
+    <div class="rbx-loader__card">
+      <div class="rbx-loader__badge" id="rbxLoaderBadge">Porn<span class="ph-badge">Blox</span></div>
+      <div class="rbx-loader__title" id="rbxLoaderTitle">Joining...</div>
+      <div class="rbx-loader__bar">
+        <div class="rbx-loader__fill" id="rbxLoaderFill"></div>
+      </div>
+      <div class="rbx-loader__text" id="rbxLoaderText">Loading assets...</div>
+    </div>
+  </div>
+
+  <!-- Roblox Auth & Home Portal -->
+  <div class="rbx-portal is-hidden" id="rbxPortal">
+    <!-- Auth Screen (Create account / Sign in) -->
+    <div class="rbx-auth" id="rbxAuthScreen">
+      <div class="rbx-auth__bg"></div>
+      <div class="rbx-auth__center">
+        <div class="rbx-logo rbx-logo--light">Porn<span class="ph-badge">Blox</span></div>
+
+        <div class="rbx-card is-hidden" id="rbxRegView">
+          <h1 class="rbx-card__title">Create account</h1>
+          <p class="rbx-card__sub">Play, create, and connect with millions of players.</p>
+          <label class="rbx-lbl">Birthday *</label>
+          <div class="rbx-bday">
+            <select id="regMonth" class="rbx-field">
+              <option value="">Month</option>
+            </select>
+            <select id="regDay" class="rbx-field">
+              <option value="">Day</option>
+            </select>
+            <select id="regYear" class="rbx-field">
+              <option value="">Year</option>
+            </select>
+          </div>
+          <label class="rbx-lbl">Username *</label>
+          <input id="regUsername" class="rbx-field" type="text" maxlength="24" placeholder="Don't use your real name"
+            autocomplete="username" />
+          <label class="rbx-lbl">Password *</label>
+          <input id="regPassword" class="rbx-field" type="password" maxlength="64" placeholder="Password"
+            autocomplete="new-password" />
+          <label class="rbx-lbl">Gender (optional)</label>
+          <div class="rbx-gender" id="regGender">
+            <button type="button" class="rbx-gbtn" data-gender="Female">Female</button>
+            <button type="button" class="rbx-gbtn" data-gender="Male">Male</button>
+          </div>
+          <div class="rbx-captcha-box">
+            <div id="regCfBox"></div>
+            <div id="regRecapBox" class="is-hidden"></div>
+            <button type="button" class="rbx-link" id="btnRegCapSwitch"
+              style="font-size:12px;align-self:flex-start">Switch to reCAPTCHA</button>
+          </div>
+          <div class="rbx-err" id="regErr"></div>
+          <button type="button" class="rbx-submit" id="btnRbxRegister">Continue</button>
+          <div class="rbx-switch">Already have an account? <button type="button" class="rbx-link" id="lnkToSignIn">Sign
+              in</button></div>
+        </div>
+
+        <div class="rbx-card" id="rbxLoginView">
+          <h1 class="rbx-card__title">Sign in</h1>
+          <label class="rbx-lbl">Username</label>
+          <input id="loginUsername" class="rbx-field" type="text" maxlength="24" placeholder="Username"
+            autocomplete="username" />
+          <label class="rbx-lbl">Password</label>
+          <div class="rbx-pass-wrap">
+            <input id="loginPassword" class="rbx-field" type="password" maxlength="64" placeholder="Password"
+              autocomplete="current-password" />
+            <button type="button" class="rbx-eye" id="btnTogglePass" aria-label="Show password">👁</button>
+          </div>
+          <div class="rbx-captcha-box">
+            <div id="loginCfBox"></div>
+            <div id="loginRecapBox" class="is-hidden"></div>
+            <button type="button" class="rbx-link" id="btnLoginCapSwitch"
+              style="font-size:12px;align-self:flex-start">Switch to reCAPTCHA</button>
+          </div>
+          <div class="rbx-err" id="loginErr"></div>
+          <button type="button" class="rbx-submit" id="btnRbxLogin">Sign in</button>
+          <div class="rbx-switch">Don't have an account? <button type="button" class="rbx-link"
+              id="lnkToCreateAcc">Create one</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div class="rbx-home is-hidden" id="rbxHomeScreen">
+      <header class="rbx-topbar">
+        <div class="rbx-logo rbx-logo--dark">Porn<span class="ph-badge">Blox</span></div>
+        <div class="rbx-topbar__right">
+          <div class="rbx-userpill">
+            <img class="rbx-avatar-img" id="homeAvatarImg" alt="" />
+            <span id="homeUsername">Guest</span>
+          </div>
+          <button type="button" class="rbx-gear" id="btnRbxLogout" title="Sign out">⚙ Sign out</button>
+        </div>
+      </header>
+      <div class="rbx-body">
+        <aside class="rbx-sidebar">
+          <div class="rbx-side-user" id="homeSideUser">Player</div>
+          <button type="button" class="rbx-nav-item is-active" data-rbx-tab="home">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 3 3 10v11h6v-6h6v6h6V10L12 3Z" />
+            </svg>
+            <span>Home</span>
+          </button>
+          <button type="button" class="rbx-nav-item" data-rbx-tab="avatar">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5v1H5v-1Z" />
+            </svg>
+            <span>Avatar</span>
+          </button>
+        </aside>
+        <main class="rbx-main">
+          <section id="rbxTabHome">
+            <h1 class="rbx-h1">Home</h1>
+            <h2 class="rbx-h2">Recommended For You</h2>
+            <div class="rbx-places">
+              <div class="rbx-place" id="cardPlayGoat">
+                <div class="rbx-place__thumb">
+                  <div class="rbx-place__badge">GOAT</div>
+                </div>
+                <div class="rbx-place__title">GOAT</div>
+                <div class="rbx-place__meta" id="homeGoatRating">👍 100% Rating</div>
+              </div>
+              <div class="rbx-place" id="cardPlaySword">
+                <div class="rbx-place__thumb" style="background:linear-gradient(135deg,#181a20 0%,#7a2400 100%)">
+                  <div class="rbx-place__badge" style="color:#ff9000">BASEPLATE WITH SWORDS</div>
+                </div>
+                <div class="rbx-place__title">Baseplate with Swords</div>
+                <div class="rbx-place__meta" id="homeSwordRating">⚔️ 100% Rating</div>
+              </div>
+            </div>
+          </section>
+          <section id="rbxTabGame" class="is-hidden">
+            <div class="rbx-game">
+              <div class="rbx-game__hero">
+                <div class="rbx-game__thumb" id="gameHeroThumb">
+                  <div class="rbx-place__badge" id="gameHeroBadge" style="font-size:48px">GOAT</div>
+                </div>
+                <div class="rbx-game__info">
+                  <h1 class="rbx-game__title" id="gameDetailTitle">GOAT</h1>
+                  <div class="rbx-game__by">By <span style="font-weight:700;color:#191b1f">PornBlox</span></div>
+                  <div class="rbx-game__by">Maturity: 18+</div>
+                  <button type="button" class="rbx-game__play" id="btnPlayGoatFromDetails">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                  <div class="rbx-game__actions">
+                    <button type="button" class="rbx-game__act" id="btnGameFav">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8l-5.8 3.1 1.1-6.5L2.6 9.8l6.5-.9L12 3z" />
+                      </svg>
+                      <small>Favorite</small>
+                    </button>
+                    <button type="button" class="rbx-game__act" id="btnGameNotify">
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" />
+                      </svg>
+                      <small>Notify</small>
+                    </button>
+                    <div class="rbx-game__vote-wrap">
+                      <div class="rbx-game__votes">
+                        <button type="button" class="rbx-game__act" id="btnGameLike">
+                          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <path
+                              d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+                          </svg>
+                          <small id="gameLikeCount">0</small>
+                        </button>
+                        <button type="button" class="rbx-game__act" id="btnGameDislike">
+                          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <path
+                              d="M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
+                          </svg>
+                          <small id="gameDislikeCount">0</small>
+                        </button>
+                      </div>
+                      <div class="rbx-game__ratio">
+                        <div class="rbx-game__ratio-fill" id="gameVoteRatio"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="rbx-game__tabs" id="gameDetailTabs">
+                <button type="button" class="rbx-game__tab is-active" data-gtab="about">About</button>
+                <button type="button" class="rbx-game__tab" data-gtab="store">Store</button>
+                <button type="button" class="rbx-game__tab" data-gtab="servers">Servers</button>
+              </div>
+              <div id="gameTabAbout">
+                <h3 class="rbx-game__h3">Description</h3>
+                <p class="rbx-game__desc" id="gameDetailDesc">Welcome to GOAT on PornBlox. Morphs, animations, private
+                  rooms and much more.</p>
+                <div class="rbx-game__mat"><strong>Maturity: 18+</strong> <span>Restricted experience</span></div>
+                <div class="rbx-game__stats">
+                  <div><span>Active</span><strong id="gameStatActive">0</strong></div>
+                  <div><span>Favorites</span><strong id="gameStatFavs">0</strong></div>
+                  <div><span>Visits</span><strong id="gameStatVisits">0</strong></div>
+                  <div><span>Voice Chat</span><strong>Not Supported</strong></div>
+                  <div><span>Camera</span><strong>Supported</strong></div>
+                  <div><span>Created</span><strong id="gameStatCreated">11/26/2026</strong></div>
+                  <div><span>Updated</span><strong id="gameStatUpdated">12/02/2026</strong></div>
+                  <div><span>Server Size</span><strong id="gameStatSize">22</strong></div>
+                  <div><span>Genre</span><strong id="gameDetailGenre">Social</strong></div>
+                </div>
+              </div>
+              <div id="gameTabStore" class="is-hidden" style="padding:18px 0;color:#8b919e;font-size:13.5px">No passes
+                available.</div>
+              <div id="gameTabServers" class="is-hidden" style="padding:18px 0">
+                <div class="rbx-game__srv">
+                  <div><strong>Main Server</strong>
+                    <div id="gameServerLimit" style="font-size:12px;color:#8b919e">Online • Max 22 players</div>
+                  </div>
+                  <button type="button" class="rbx-game__play" id="btnJoinServerGoat"
+                    style="width:auto;height:36px;padding:0 20px;font-size:14px">Join</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="rbxTabAvatar" class="is-hidden">
+            <h1 class="rbx-h1">Avatar Editor</h1>
+            <div class="av-ed">
+              <div class="av-ed__left">
+                <div class="av-ed__preview">
+                  <canvas id="avEdCanvas" width="230" height="270"></canvas>
+                </div>
+                <div class="av-ed__meta">
+                  <button type="button" class="rbx-link" id="btnAvEdRedraw"
+                    style="color:#ff9000;font-size:12px">Redraw</button>
+                </div>
+                <div class="av-ed__rbx-load">
+                  <input id="avEdRbxUser" class="av-ed__input" type="text" maxlength="20"
+                    placeholder="Roblox Username..." spellcheck="false" />
+                  <button type="button" class="av-ed__btn av-ed__btn--blue" id="btnAvEdLoadRbx">Load Skin</button>
+                </div>
+              </div>
+              <div class="av-ed__right">
+                <div class="av-ed__tabs" id="avEdTabs">
+                  <button type="button" class="av-ed__tab is-active" data-av-tab="avatars">Avatars</button>
+                  <button type="button" class="av-ed__tab" data-av-tab="body">Body</button>
+                  <button type="button" class="av-ed__tab" data-av-tab="clothing">Clothing</button>
+                  <button type="button" class="av-ed__tab" data-av-tab="accessories">Accessories</button>
+                </div>
+                <div class="av-ed__subtabs" id="avEdSubTabs"></div>
+                <div class="av-ed__content" id="avEdContent"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="./portal-bootstrap.js"></script>
+
+  <header class="hud">
+    <div class="hud__left">
+      <div class="topbar__btns">
+        <button class="topbar__btn" id="btnCore" type="button" title="PornBlox Menu" aria-label="PornBlox Menu">
+          <svg class="icon-rbx" viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <rect x="5" y="5" width="14" height="14" rx="2.5" transform="rotate(-14 12 12)" fill="currentColor" />
+            <rect x="10" y="10" width="4" height="4" rx="0.6" transform="rotate(-14 12 12)" fill="#1b1d1f" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button class="topbar__btn is-active" id="btnChat" type="button" title="Chat" aria-label="Chat">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path
+              d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v8a2.5 2.5 0 0 1-2.5 2.5H9.2L5.5 20.2c-.3.25-.5.1-.5-.25V6.5Z"
+              fill="currentColor" />
+            <path d="M8.5 8.5h7M8.5 11.2h7M8.5 13.9h4.2" stroke="#1b1d1f" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="hud__title">
+        <span class="hud__dot"></span>
+        <strong>Porn<span class="ph-badge">Blox</span></strong>
+        <em id="status">connecting…</em>
+        <span class="hud__load" id="meshLoad" hidden></span>
+      </div>
+    </div>
+    <div
+      style="font-size:13px;font-weight:700;letter-spacing:.3px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85);white-space:nowrap;">
+      condo only at <a href="https://t.me/robloxcondo_1" target="_blank" rel="noopener noreferrer"
+        style="color:#7fe7ff;text-decoration:underline;">t.me/robloxcondo_1</a>
+    </div>
+    <div class="hud__meta">
+      <span id="peers">0 players</span>
+      <span id="fps">— fps</span>
+    </div>
+  </header>
+
+  <div id="rbxBackpack" class="is-hidden"
+    style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:43;display:flex;gap:8px;align-items:center;pointer-events:auto;">
+  </div>
+
+  <div id="swordHealth" class="is-hidden" role="status" aria-label="Здоровье"
+    style="position:fixed;bottom:24px;right:24px;z-index:43;padding:8px 12px;border-radius:6px;background:rgba(15,17,22,.82);color:white;font:600 14px system-ui;">
+    100 / 100</div>
+
+  <div id="swordDownedActions" class="sword-downed-actions is-hidden" role="group"
+    aria-label="Действия с поверженным игроком">
+    <strong id="swordDownedName">Player</strong>
+    <div>
+      <button id="swordActionGlory" type="button" aria-disabled="true" title="Пока не добавлено"><kbd>G</kbd> Glory
+        <small>Скоро</small></button>
+      <button id="swordActionFinish" type="button"><kbd>E</kbd> Добить</button>
+      <button id="swordActionCarry" type="button" aria-disabled="true" title="Пока не добавлено"><kbd>C</kbd> Поднять
+        <small>Скоро</small></button>
+    </div>
+  </div>
+
+  <!-- Sword 0.6 Place UI Root (1-to-1 port of StarterGui.Menu + HUD) -->
+  <div id="swordUiRoot" class="is-hidden">
+    <!-- Insertable.TimerDisplay -->
+    <div id="swordTimerDisplay" class="is-hidden"
+      style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:42;display:flex;align-items:center;gap:10px;pointer-events:auto;">
+      <span id="swordTimerBadge"
+        style="font-size:22px;font-weight:900;color:#ececec;text-shadow:2px 2px 0 #1e1e1e;font-variant-numeric:tabular-nums;">04:00</span>
+      <span id="swordMapBadge"
+        style="font-size:12px;font-weight:800;color:#b33f27;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:6px;text-transform:uppercase;">CROSSROADS</span>
+      <span id="swordStreakBadge"
+        style="font-size:12px;font-weight:800;color:#fbbf24;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:6px;">Streak:
+        0</span>
+      <button type="button" id="btnSwordSpawnBot"
+        style="padding:4px 10px;border:0;border-radius:6px;background:rgba(47,47,47,.9);color:#fff;font-size:11px;font-weight:700;cursor:pointer;">+
+        Glory Bot</button>
+      <button type="button" id="btnSwordOpenMenu"
+        style="padding:4px 10px;border:0;border-radius:6px;background:rgba(0,0,0,.6);color:#ececec;font-size:11px;font-weight:700;cursor:pointer;">Menu</button>
+    </div>
+
+    <div id="swordKillFeed"
+      style="position:fixed;top:64px;right:14px;z-index:41;display:flex;flex-direction:column;gap:5px;pointer-events:none;font-size:12px;">
+    </div>
+
+    <div id="swordVoteModal" class="is-hidden"
+      style="position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:44;background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;min-width:300px;color:#ececec;">
+      <div style="font-size:14px;font-weight:900;color:#b33f27;margin-bottom:8px;text-align:center;">MAP VOTING (<span
+          id="swordVoteTime">18</span>s)</div>
+      <div id="swordVoteChoices" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+
+    <!-- StarterGui.Menu (1-to-1: Title, BG2 Map, BG3 Stats+Headshot+GloryLogs, BG1 Options + SubFrames) -->
+    <div id="swordMenuOverlay" class="is-hidden"
+      style="position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.35);pointer-events:auto;font-family:Inter,system-ui,sans-serif;">
+      <!-- Title -->
+      <div
+        style="position:absolute;left:50%;top:5%;transform:translateX(-50%);display:flex;align-items:baseline;gap:14px;user-select:none;pointer-events:none;">
+        <span
+          style="font-size:clamp(34px,5.2vw,68px);font-weight:900;color:#b33f27;text-shadow:4px 4px 0 #1e1e1e;letter-spacing:2px;">SWORD</span>
+        <span
+          style="font-size:clamp(28px,4.5vw,58px);font-weight:900;color:#ececec;text-shadow:4px 4px 0 #1e1e1e;letter-spacing:2px;">FIGHTING</span>
+      </div>
+
+      <!-- BG2: Current Map -->
+      <div
+        style="position:absolute;left:1%;top:32.7%;width:28%;height:30%;background:rgba(0,0,0,.5);border-radius:12px;padding:8px;box-sizing:border-box;">
+        <div id="swordMenuMapBg"
+          style="width:100%;height:100%;border-radius:10px;background:linear-gradient(135deg,#232733,#13161f);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1);">
+          <div
+            style="position:absolute;right:10px;top:6px;font-size:clamp(16px,1.8vw,26px);font-weight:900;color:#ececec;text-shadow:2px 2px 0 #393939;"
+            id="swordMenuMapName">CROSSROADS</div>
+          <div style="position:absolute;left:12px;bottom:10px;font-size:12px;color:#d1d1d1;font-weight:700;">CURRENT MAP
+          </div>
+        </div>
+      </div>
+
+      <!-- BG3: Stats + Headshot + Glory Logs -->
+      <div
+        style="position:absolute;left:1%;top:64%;width:28%;height:34%;background:rgba(0,0,0,.5);border-radius:12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div id="swordMenuStats"
+            style="display:flex;flex-direction:column;gap:8px;font-size:clamp(12px,1.2vw,16px);font-weight:800;color:#d1d1d1;">
+            <div>TOTAL KILLS: <span id="swStatKills">0</span></div>
+            <div>TOTAL DEATHS: <span id="swStatDeaths">0</span></div>
+            <div>TOTAL GLORIES: <span id="swStatGlories">0</span></div>
+            <div style="color:#4ade80;">BUX: <span id="swStatBux">5000</span></div>
+          </div>
+          <img id="swMenuHeadshot" alt=""
+            style="width:76px;height:76px;border-radius:10px;background:rgba(255,255,255,.08);object-fit:cover;" />
+        </div>
+        <button type="button" id="btnSwGloryLogs"
+          style="width:100%;height:42px;border:0;border-radius:8px;background:#2f2f2f;color:#fff;font-size:15px;font-weight:800;cursor:pointer;">Glory
+          Logs</button>
+      </div>
+
+      <!-- BG1: Main Menu Options -->
+      <div id="swBg1"
+        style="position:absolute;left:31.5%;top:64%;width:53%;height:34%;background:rgba(0,0,0,.5);border-radius:12px;padding:18px;box-sizing:border-box;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;height:100%;align-content:center;">
+          <button type="button" id="btnSwordMenuPlay"
+            style="height:54px;border:0;border-radius:8px;background:rgba(255,255,255,.06);color:#d1d1d1;font-size:clamp(16px,1.6vw,22px);font-weight:900;cursor:pointer;letter-spacing:1px;">PLAY</button>
+          <button type="button" data-sw-frame="customize"
+            style="height:54px;border:0;border-radius:8px;background:rgba(255,255,255,.06);color:#d1d1d1;font-size:clamp(16px,1.6vw,22px);font-weight:900;cursor:pointer;letter-spacing:1px;">CUSTOMIZE</button>
+          <button type="button" data-sw-frame="shop"
+            style="height:54px;border:0;border-radius:8px;background:rgba(255,255,255,.06);color:#d1d1d1;font-size:clamp(16px,1.6vw,22px);font-weight:900;cursor:pointer;letter-spacing:1px;">SHOP</button>
+          <button type="button" data-sw-frame="settings"
+            style="height:54px;border:0;border-radius:8px;background:rgba(255,255,255,.06);color:#d1d1d1;font-size:clamp(16px,1.6vw,22px);font-weight:900;cursor:pointer;letter-spacing:1px;">SETTINGS</button>
+          <button type="button" data-sw-frame="credits"
+            style="height:54px;border:0;border-radius:8px;background:rgba(255,255,255,.06);color:#d1d1d1;font-size:clamp(16px,1.6vw,22px);font-weight:900;cursor:pointer;letter-spacing:1px;">CREDITS</button>
+        </div>
+      </div>
+
+      <!-- CustomizeFrame -->
+      <div id="swFrameCustomize" class="is-hidden"
+        style="position:absolute;left:31.5%;top:64%;width:53%;height:34%;background:rgba(0,0,0,.55);border-radius:12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;">
+        <button type="button" data-sw-close
+          style="position:absolute;right:-10px;top:-10px;width:34px;height:34px;border:0;border-radius:8px;background:#353535;color:#f9f9f9;font-weight:900;cursor:pointer;">X</button>
+        <div style="display:flex;gap:8px;margin-bottom:8px;" id="swCustomizeTabs">
+          <button type="button" class="goat-btn is-on" data-sw-ctab="swords"
+            style="background:#1e1e1e;color:#fff;">Swords</button>
+          <button type="button" class="goat-btn" data-sw-ctab="morphs"
+            style="background:#1e1e1e;color:#fff;">Morphs</button>
+        </div>
+        <div id="swCustomizeContent"
+          style="flex:1;overflow:auto;background:#2d2d2d;border-radius:8px;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;">
+        </div>
+      </div>
+
+      <!-- ShopFrame -->
+      <div id="swFrameShop" class="is-hidden"
+        style="position:absolute;left:31.5%;top:64%;width:53%;height:34%;background:rgba(0,0,0,.55);border-radius:12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;">
+        <button type="button" data-sw-close
+          style="position:absolute;right:-10px;top:-10px;width:34px;height:34px;border:0;border-radius:8px;background:#353535;color:#f9f9f9;font-weight:900;cursor:pointer;">X</button>
+        <div id="swShopGrid"
+          style="flex:1;overflow:auto;background:rgba(0,0,0,.5);border-radius:8px;padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;">
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
+          <div style="font-size:15px;font-weight:900;color:#f9f9f9;">Bux: <span id="swShopBux"
+              style="color:#4ade80;">5000</span></div>
+          <div style="display:flex;gap:6px;">
+            <input id="swCodeInput" type="text" placeholder="Enter Code"
+              style="padding:5px 8px;border-radius:6px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:12px;" />
+            <button type="button" id="btnSwRedeem"
+              style="padding:5px 10px;border:0;border-radius:6px;background:rgba(143,143,143,.6);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">REDEEM
+              CODE</button>
+          </div>
+        </div>
+        <!-- ItemDetailsFrame -->
+        <div id="swItemDetails" class="is-hidden"
+          style="position:absolute;left:18%;top:-115%;width:64%;background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:16px;text-align:center;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.7);">
+          <button type="button" id="btnSwCloseDetail"
+            style="position:absolute;right:-10px;top:-10px;width:30px;height:30px;border:0;border-radius:8px;background:#353535;color:#fff;font-weight:900;cursor:pointer;">X</button>
+          <div id="swDetailName" style="font-size:18px;font-weight:900;margin-bottom:6px;">Name</div>
+          <div id="swDetailDesc" style="font-size:12px;color:#ccc;margin-bottom:10px;">Description</div>
+          <div id="swDetailPrice" style="font-size:15px;font-weight:800;color:#4ade80;margin-bottom:12px;">Price</div>
+          <button type="button" id="btnSwBuyItem"
+            style="width:80%;height:38px;border:0;border-radius:8px;background:rgba(26,255,0,.65);color:#fff;font-size:15px;font-weight:900;cursor:pointer;">BUY</button>
+        </div>
+      </div>
+
+      <!-- SettingsFrame -->
+      <div id="swFrameSettings" class="is-hidden"
+        style="position:absolute;left:31.5%;top:64%;width:53%;height:34%;background:rgba(0,0,0,.55);border-radius:12px;padding:16px;box-sizing:border-box;display:flex;gap:12px;align-items:center;">
+        <button type="button" data-sw-close
+          style="position:absolute;right:-10px;top:-10px;width:34px;height:34px;border:0;border-radius:8px;background:#353535;color:#f9f9f9;font-weight:900;cursor:pointer;">X</button>
+        <button type="button" id="btnSwGender"
+          style="width:140px;height:90px;border:0;border-radius:10px;background:#353535;color:#f9f9f9;font-weight:800;cursor:pointer;">Change
+          Gender/Age</button>
+        <button type="button" id="btnSwToggleUv"
+          style="width:140px;height:90px;border:0;border-radius:10px;background:#353535;color:#f9f9f9;font-weight:800;cursor:pointer;">Remove
+          UV</button>
+      </div>
+
+      <!-- CreditsFrame -->
+      <div id="swFrameCredits" class="is-hidden"
+        style="position:absolute;left:31.5%;top:64%;width:53%;height:34%;background:rgba(0,0,0,.55);border-radius:12px;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:10px;color:#dedede;font-weight:800;">
+        <button type="button" data-sw-close
+          style="position:absolute;right:-10px;top:-10px;width:34px;height:34px;border:0;border-radius:8px;background:#353535;color:#f9f9f9;font-weight:900;cursor:pointer;">X</button>
+        <div>INTERFACE DESIGN - Dark</div>
+        <div>PROGRAMMING - Dark</div>
+        <div>BUILDING - Dark</div>
+      </div>
+
+      <!-- GloryLogWindow -->
+      <div id="swGloryLogWin" class="is-hidden"
+        style="position:absolute;left:31%;top:14%;width:44%;height:72%;background:rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:16px;box-sizing:border-box;color:#fff;">
+        <button type="button" id="btnSwCloseGloryLog"
+          style="position:absolute;right:-10px;top:-10px;width:34px;height:34px;border:0;border-radius:8px;background:#353535;color:#f9f9f9;font-weight:900;cursor:pointer;">X</button>
+        <div style="font-size:16px;font-weight:900;margin-bottom:10px;">GLORY LOGS</div>
+        <div id="swGloryLogList" style="color:#aaa;font-size:13px;">No glory logs yet.</div>
+      </div>
+
+      <!-- StarterGui.Selection (Gender / Age customization modal) -->
+      <div id="swSelectionModal" class="is-hidden"
+        style="position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;">
+        <div
+          style="width:390px;background:rgba(22,22,22,.96);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:18px;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.75);">
+          <div style="font-size:13px;font-weight:900;letter-spacing:1px;color:#fff;margin-bottom:14px;">CUSTOMIZATION
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:12px;align-items:center;">
+            <span style="font-size:12px;color:#ccc;min-width:54px;">Gender:</span>
+            <button type="button" data-sw-gender="♂️" class="goat-btn is-on"
+              style="flex:1;background:#262626;color:#2f5cff;font-weight:800;">♂️</button>
+            <button type="button" data-sw-gender="♀️" class="goat-btn"
+              style="flex:1;background:#262626;color:#ffaae6;font-weight:800;">♀️</button>
+            <button type="button" data-sw-gender="⚧️" class="goat-btn"
+              style="flex:1;background:#262626;color:#ff0004;font-weight:800;">⚧️</button>
+            <button type="button" data-sw-gender="♀️♂️" class="goat-btn"
+              style="flex:1;background:#262626;color:#aa00ff;font-weight:800;">♀️♂️</button>
+          </div>
+          <div style="display:flex;gap:10px;margin-bottom:6px;align-items:center;">
+            <span style="font-size:12px;color:#ccc;min-width:60px;">Age:</span>
+            <input id="swAgeInput" type="number" min="16" max="26" value="18"
+              style="flex:1;height:36px;padding:0 10px;border:1px solid rgba(255,255,255,.15);border-radius:6px;background:#262626;color:#fff;font-weight:700;" />
+          </div>
+          <div id="swAgeNotify" class="is-hidden"
+            style="font-size:12px;color:#bf1f1f;font-weight:700;margin-bottom:8px;">Ages range from 16-26</div>
+          <button type="button" id="btnSwSelContinue"
+            style="width:100%;height:41px;margin-top:10px;border:0;border-radius:8px;background:#262626;color:#3dff6e;font-size:14px;font-weight:900;cursor:pointer;">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="swordHud" class="is-hidden"
+      style="position:fixed;bottom:78px;left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;">
+      <div id="downedPrompt" class="is-hidden"
+        style="pointer-events:auto;display:flex;align-items:center;gap:8px;background:rgba(17,19,24,.94);border:1.5px solid #b33f27;color:#fff;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.55);">
+        <span>Downed: <strong id="downedTargetName">Player</strong></span>
+        <button type="button" id="btnSwordGlory" class="goat-btn"
+          style="padding:3px 9px;font-size:11px;background:#e84393;color:#fff;">[E] Glory</button>
+        <button type="button" id="btnSwordFinish" class="goat-btn"
+          style="padding:3px 9px;font-size:11px;background:#ef4444;color:#fff;">[F] Finish</button>
+      </div>
+      <div
+        style="display:flex;align-items:center;gap:10px;pointer-events:auto;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:12px;backdrop-filter:blur(8px);">
+        <span style="font-size:12px;font-weight:800;color:#b33f27;letter-spacing:.4px">HP</span>
+        <div style="width:150px;height:11px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;">
+          <div id="swordHpFill"
+            style="width:100%;height:100%;background:linear-gradient(90deg,#b33f27,#ef4444);transition:width .15s ease;">
+          </div>
+        </div>
+        <span id="swordHpText"
+          style="font-size:12px;font-weight:700;color:#fff;min-width:44px;text-align:right">100</span>
+        <button type="button" id="btnSwordSwing" class="goat-btn"
+          style="padding:4px 10px;font-size:12px;background:#b33f27;color:#fff;font-weight:800;">⚔️ Slash [F]</button>
+        <button type="button" id="btnSwordLunge" class="goat-btn"
+          style="padding:4px 10px;font-size:12px;background:#fbbf24;color:#000;font-weight:800;">⚡ Lunge [Q]</button>
+        <button type="button" id="btnSwordRevive" class="goat-btn is-hidden"
+          style="padding:4px 10px;font-size:12px;background:#3fd678;color:#000;font-weight:800;">Stand Up</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="coregui is-hidden" id="coreGui" aria-label="CoreGui">
+    <div class="coregui__head">Porn<span class="ph-badge">Blox</span></div>
+    <nav class="coregui__nav" id="coreNav">
+      <button class="coregui__item" type="button" data-tab="players">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5v1H5v-1Z" />
+        </svg>
+        <span>Players</span>
+      </button>
+      <button class="coregui__item" type="button" data-tab="settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path
+            d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.5-2-3.4-2.3.9a7.3 7.3 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.3 7.3 0 0 0-1.7 1l-2.3-.9-2 3.4L6.6 11a7.7 7.7 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7.3 7.3 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.3 7.3 0 0 0 1.7-1l2.3.9 2-3.4-2-1.5ZM13 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" />
+        </svg>
+        <span>Settings</span>
+      </button>
+      <button class="coregui__item" type="button" data-tab="controls">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 3l3 3h-6l3-3Zm0 18l-3-3h6l-3 3ZM3 12l3-3v6l-3-3Zm18 0l-3 3V9l3 3Z" />
+        </svg>
+        <span>Controls...</span>
+      </button>
+    </nav>
+    <div class="coregui__body" id="coreBody"></div>
+    <div class="coregui__foot">
+      <button class="coregui__reset" id="coreReset" type="button">Reset Morphs</button>
+      <button class="coregui__reset" id="btnLeavePlace" type="button"
+        style="background:#d93644;color:#fff;margin-top:6px">Leave</button>
+    </div>
+  </aside>
+
+  <!-- GOAT Place UI Root (hidden in all other places) -->
+  <div id="goatUiRoot" class="is-hidden">
+    <!-- Левый круг Goat Main (AnchorPoint 0.5, 0.5 на левом краю) -->
+    <div class="radial" id="radialMenu">
+      <div class="radial__disc">
+        <button class="radial__btn" style="--rx:60.6%;--ry:10.4%" data-panel="morph" data-tip="MORPH"
+          aria-label="MORPH">
+          <img class="radial__icon-img" src="./icons/14002284173.png" alt="MORPH" />
+        </button>
+        <button class="radial__btn" style="--rx:76.4%;--ry:18.6%" data-panel="anim" data-tip="ANIMATIONS"
+          aria-label="ANIMATIONS">
+          <img class="radial__icon-img" src="./icons/8517323790.png" alt="ANIMATIONS" />
+        </button>
+        <button class="radial__btn" style="--rx:87.2%;--ry:32.7%" id="btnFP" data-tip="FIRST PERSON VIEW"
+          aria-label="FIRST PERSON VIEW">
+          <img class="radial__icon-img" src="./icons/4656685599.png" alt="FP" />
+        </button>
+        <button class="radial__btn" style="--rx:91%;--ry:50%" id="btnRadialRooms" data-tip="PRIVATE ROOMS"
+          aria-label="PRIVATE ROOMS">
+          <svg class="radial__icon-img" viewBox="0 0 24 24" fill="none">
+            <path d="M5 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15M3 20h18" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+            <circle cx="13.5" cy="12" r="1.3" fill="currentColor" />
+          </svg>
+        </button>
+        <button class="radial__btn radial__btn--center" style="--rx:60%;--ry:50%" data-panel="player"
+          data-tip="PLAYER STUFF" aria-label="PLAYER STUFF">
+          <svg class="radial__icon-img" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.5-2-3.4-2.3.9a7.3 7.3 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.3 7.3 0 0 0-1.7 1l-2.3-.9-2 3.4L6.6 11a7.7 7.7 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7.3 7.3 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.3 7.3 0 0 0 1.7-1l2.3.9 2-3.4-2-1.5ZM13 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" />
+          </svg>
+        </button>
+        <button class="radial__btn" style="--rx:87.2%;--ry:67.3%" data-panel="walkspeed" data-tip="WALKSPEED"
+          aria-label="WALKSPEED">
+          <img class="radial__icon-img" src="./icons/9760497816.png" alt="WALKSPEED" />
+        </button>
+        <button class="radial__btn" style="--rx:76.4%;--ry:81.4%" id="btnRespawn" data-tip="RESPAWN"
+          aria-label="RESPAWN">
+          <img class="radial__icon-img" src="./icons/9613508061.png" alt="RESPAWN" />
+        </button>
+        <button class="radial__btn" style="--rx:60.6%;--ry:89.6%" data-panel="bot" data-tip="BOT SETTINGS"
+          aria-label="BOT SETTINGS">
+          <img class="radial__icon-img" src="./icons/11498452260.png" alt="BOT" />
+        </button>
+      </div>
+      <button class="radial__toggle" id="radialToggle" type="button" aria-label="Toggle menu"><img
+          src="./icons/3173271667.png" alt="Toggle" style="width:22px;height:20px;object-fit:contain;" /></button>
+    </div>
+
+    <!-- Окно MORPH (1-в-1 из ServerStorage.Menu.Morph) -->
+    <aside class="goat-win is-hidden" id="winMorph">
+      <div class="goat-head">
+        <span class="goat-icon"><img class="goat-icon-img" src="./icons/6723742952.png" alt="" /></span>
+        <span class="goat-title">MORPH</span>
+      </div>
+      <div class="goat-stack">
+        <button class="goat-btn" id="btnGoSetup" type="button">Customize!</button>
+        <button class="goat-btn" id="btnGoAcc" type="button">Accesories</button>
+        <button class="goat-btn" id="btnGoColors" type="button">Colors</button>
+        <button class="goat-btn" id="btnResetMorph2" type="button">Reset Morph</button>
+        <input class="goat-input" id="sizeInput" type="number" step="0.1" min="0.3" max="3"
+          placeholder=">>>Size Changer<<<" />
+      </div>
+    </aside>
+
+    <!-- Окно MORPH ACCESSORIES -->
+    <aside class="goat-win is-hidden" id="winAccessories">
+      <div class="goat-head">
+        <span class="goat-icon"><img class="goat-icon-img" src="./icons/6723742952.png" alt="" /></span>
+        <span class="goat-title">MORPH ACCESSORIES</span>
+      </div>
+      <div class="goat-stack">
+        <button class="goat-btn" id="accUpperRings" type="button">Upper Rings</button>
+        <button class="goat-btn" id="accPiercings" type="button">Piercings</button>
+        <button class="goat-btn goat-btn--pink" id="accLowerRing" type="button">Lower Ring</button>
+      </div>
+    </aside>
+
+    <!-- Окно WALKSPEED (5 пресетов как в Goat) -->
+    <aside class="goat-win is-hidden" id="winWalkSpeed">
+      <div class="goat-head">
+        <span class="goat-icon"><img class="goat-icon-img" src="./icons/9525535512.png" alt="" /></span>
+        <span class="goat-title">WALKSPEED</span>
+      </div>
+      <div class="goat-stack" id="walkSpeedList">
+        <button class="goat-btn" type="button" data-speed="0.5">Snail</button>
+        <button class="goat-btn" type="button" data-speed="1.5">Slow</button>
+        <button class="goat-btn is-on" type="button" data-speed="5.5">Normal</button>
+        <button class="goat-btn" type="button" data-speed="13.5">Fast</button>
+        <button class="goat-btn" type="button" data-speed="32">Sonic</button>
+      </div>
+    </aside>
+
+    <!-- Окно PLAYER STUFF (Chacornttings) -->
+    <aside class="goat-win is-hidden" id="winPlayer">
+      <div class="goat-head">
+        <span class="goat-icon"><img class="goat-icon-img" src="./icons/8382597378.png" alt="" /></span>
+        <span class="goat-title">PLAYER STUFF</span>
+      </div>
+      <div class="goat-stack">
+        <input class="goat-input is-hidden" id="nameInput" maxlength="24" placeholder="USERNAME" spellcheck="false" />
+        <select class="goat-input" id="skinSelect">
+          <option value="">Default</option>
+        </select>
+        <div class="is-hidden" style="display:flex;gap:4px;">
+          <input class="goat-input" id="rblxSkinInput" maxlength="20" placeholder="Roblox Nickname" spellcheck="false"
+            style="flex:1;min-width:0;" />
+          <button class="goat-btn goat-btn--violet" id="btnLoadRblxSkin" type="button"
+            style="width:auto;padding:0 10px;">LOAD</button>
+        </div>
+        <button class="goat-btn" id="btnAutoUvAll" type="button">AUTO UV (ALL MORPHS): ON</button>
+        <button class="goat-btn is-hidden" id="btnMorphTextures" type="button" aria-pressed="true">UV MORPH TEXTURES:
+          OVERLAY</button>
+        <button class="goat-btn" id="btnUvParts" type="button">UV BY PARTS...</button>
+        <div id="uvPartsPanel" class="is-hidden"
+          style="display:none;flex-direction:column;gap:4px;max-height:180px;overflow:auto;padding:4px;background:rgba(10,14,28,0.75);border-radius:6px;border:1px solid rgba(255,255,255,0.12);">
+        </div>
+        <button class="goat-btn goat-btn--violet is-hidden" id="btnCatalogAcc" type="button">CATALOG
+          ACCESSORIES</button>
+        <button class="goat-btn goat-btn--magenta" id="btnChatColors" type="button">CHAT AND MARKER COLORS</button>
+        <button class="goat-btn" id="btnToggleOverhead" type="button">DISABLE OVERHEAD INFO</button>
+      </div>
+    </aside>
+
+    <!-- Окно COLORING (8 слотов + 8 страниц по 16 цветов + RGB) -->
+    <aside class="goat-win goat-win--wide is-hidden" id="winColoring">
+      <div class="goat-head">
+        <span class="goat-icon"><img class="goat-icon-img" src="./icons/15911231575.png" alt="" /></span>
+        <span class="goat-title">COLORING</span>
+      </div>
+      <div class="coloring-grid">
+        <div class="coloring-slots" id="colorSlots"></div>
+        <div class="coloring-right">
+          <div class="coloring-swatches" id="colorSwatches"></div>
+          <div class="coloring-pager">
+            <button class="goat-btn" id="colorPrev" type="button">&lt;</button>
+            <button class="goat-btn" id="colorNext" type="button">&gt;</button>
+          </div>
+        </div>
+      </div>
+      <div class="coloring-rgb">
+        <input id="rgbR" type="number" min="0" max="255" placeholder="R" />
+        <input id="rgbG" type="number" min="0" max="255" placeholder="G" />
+        <input id="rgbB" type="number" min="0" max="255" placeholder="B" />
+      </div>
+      <button class="goat-btn" id="btnSetCustomRgb" type="button">SET CUSTOM COLOR</button>
+    </aside>
+
+    <!-- Окно ANIMATIONS (1-в-1 из ServerStorage.Menu.Animation) -->
+    <aside class="goat-win goat-win--anim is-hidden" id="winAnim">
+      <div class="goat-head">
+        <span class="goat-icon"><img class="goat-icon-img" src="./icons/4918373417.png" alt="" /></span>
+        <span class="goat-title" style="color:#9bb7ff">ANIMATIONS</span>
+      </div>
+      <div class="anim-top-toggles">
+        <button class="anim-tbtn" id="btnAnimStop" type="button">Stop Anim</button>
+        <button class="anim-tbtn" id="btnCumBurst" type="button">Cum</button>
+      </div>
+      <div class="anim-top-toggles" style="margin-top:4px;gap:4px;">
+        <button class="anim-tbtn" id="btnAnimPlaylist" type="button" title="Auto-cycle paired animations">Auto: OFF</button>
+        <button class="anim-tbtn" id="btnAnimAutoCum" type="button" title="Cum at end of cycle">Auto-Cum</button>
+        <button class="anim-tbtn" id="btnAnimLiveCam" type="button" title="Cinematic live camera">Live Cam</button>
+        <button class="anim-tbtn" id="btnAnimSmartCam" type="button" title="Open Smart Camera (Shift+P)" style="flex:0 0 auto;padding:4px 7px;">📷</button>
+        <input class="goat-input" id="animPlaylistSec" type="number" min="5" max="120" value="15" title="Default seconds per animation" style="width:42px;padding:2px 4px;text-align:center;flex:0 0 auto;" />
+      </div>
+      <div class="anim-queue is-hidden" id="animQueueBox">
+        <div class="anim-queue__head">
+          <span id="animQueueTitle">QUEUE (0)</span>
+          <button type="button" id="btnAnimQueueClear" style="background:none;border:0;color:#ff91bd;cursor:pointer;font-size:11px;font-weight:700;">Clear</button>
+        </div>
+        <div class="anim-queue__list" id="animQueueList"></div>
+      </div>
+      <div class="anim-genres" id="animGenres">
+        <button class="anim-gbtn" type="button" data-genre="All_List" style="color:#ffffff">ALL</button>
+        <button class="anim-gbtn" type="button" data-genre="Men_List" style="color:#9196ff">M</button>
+        <button class="anim-gbtn" type="button" data-genre="Women_List" style="color:#ff91bd">W</button>
+        <button class="anim-gbtn" type="button" data-genre="Plus_List" style="color:#aeff91">3+</button>
+        <button class="anim-gbtn" type="button" data-genre="Emote_List" style="color:#cc91ff">E</button>
+        <button class="anim-gbtn" type="button" data-genre="Fav_List" style="color:#ffd866" title="Favorites">★</button>
+      </div>
+      <div class="anim-nothing" id="animNothing">
+        <img src="./icons/11127689024.png" alt="" />
+        <div>Click on 'All' or the 'M' and 'W' genres to select your animations.</div>
+      </div>
+      <div class="anim-list is-hidden" id="animList"></div>
+      <div class="anim-inputs">
+        <input class="goat-input" id="animSpeed" type="number" step="0.1" min="0.1" max="5" value="1"
+          placeholder="Speed" />
+        <input class="goat-input" id="animSearch" type="search" placeholder="Search" spellcheck="false" />
+      </div>
+    </aside>
+
+    <!-- Окно BOT SETTINGS (1-в-1 ServerStorage.Menu.BOTMain) -->
+    <aside class="goat-win goat-win--bot is-hidden" id="winBot">
+      <div class="goat-head">
+        <span class="goat-icon"><img class="goat-icon-img" src="./icons/11498452260.png" alt="" /></span>
+        <span class="goat-title">BOT SETTINGS</span>
+      </div>
+      <div class="bot-switch" id="botSwitch">
+        <button class="goat-btn bot-switch__btn is-on" id="btnSelectBot1" data-bot="bot1" type="button">Bot 1 ✅</button>
+        <button class="goat-btn bot-switch__btn" id="btnSelectBot2" data-bot="bot2" type="button">Bot 2 ❌</button>
+        <button class="goat-btn bot-switch__btn" id="btnSelectBot3" data-bot="bot3" type="button">Bot 3 ❌</button>
+      </div>
+      <div class="goat-stack">
+        <button class="goat-btn" id="btnBotMorph" type="button">Morph</button>
+        <button class="goat-btn" id="btnBotAnim" type="button">Animations</button>
+        <button class="goat-btn" id="btnBotCharSettings" type="button">Settings</button>
+        <button class="goat-btn" id="btnBotCameraMenu" type="button">Bot Camera (FP)</button>
+        <button class="goat-btn" id="btnBotMainSync" type="button">Bot Sync: OFF</button>
+        <button class="goat-btn" id="btnBotSyncAll" type="button">Sync All Bots: OFF</button>
+        <button class="goat-btn goat-btn--violet" id="btnBotQuickSpawn" type="button">Spawn / TP Bot</button>
+      </div>
+    </aside>
+
+    <!-- Окно BOT CHAR SETTINGS (1-в-1 ServerStorage.Menu.BOTCharSettings) -->
+    <aside class="goat-win goat-win--bot is-hidden" id="winBotCharSettings">
+      <div class="goat-head">
+        <span class="goat-icon"><img class="goat-icon-img" src="./icons/8382597378.png" alt="" /></span>
+        <span class="goat-title" id="botCharSettingsTitle">BOT 1 SETTINGS</span>
+        <button class="sel-close" id="btnBotBackFromSettings" type="button" title="Back">←</button>
+      </div>
+      <div class="goat-stack">
+        <div style="display:flex;gap:4px;">
+          <input class="goat-input" id="botRblxNick" maxlength="20" placeholder="Roblox Nickname" spellcheck="false"
+            style="flex:1;min-width:0;" />
+          <button class="goat-btn goat-btn--violet" id="btnBotLoadSkin" type="button"
+            style="width:auto;padding:0 10px;">LOAD</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+          <input class="goat-input" id="botShirtBox" placeholder="Shirt ID" spellcheck="false" />
+          <input class="goat-input" id="botPantsBox" placeholder="Pants ID" spellcheck="false" />
+          <input class="goat-input" id="botTShirtBox" placeholder="T-Shirt ID" spellcheck="false" />
+          <input class="goat-input" id="botFaceBox" placeholder="Face ID" spellcheck="false" />
+        </div>
+        <button class="goat-btn" id="btnBotApplyCloth" type="button">Apply Clothing / Face</button>
+        <button class="goat-btn goat-btn--violet" id="btnBotCatalogAcc" type="button">Catalog Accessories</button>
+        <button class="goat-btn" id="btnBotSync" type="button">Bot Sync: OFF</button>
+        <div style="border-top:1px solid rgba(255,255,255,.12);margin:4px 0;padding-top:4px;display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;gap:4px;">
+            <input class="goat-input" id="botPresetName" maxlength="24" placeholder="Bot Preset Name" spellcheck="false" style="flex:1;min-width:0;" />
+            <button class="goat-btn goat-btn--violet" id="btnBotPresetSave" type="button" style="width:auto;padding:0 10px;">Save</button>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <select class="goat-input" id="botPresetSelect" style="flex:1;min-width:0;"></select>
+            <button class="goat-btn" id="btnBotPresetLoad" type="button" style="width:auto;padding:0 8px;">Load</button>
+            <button class="goat-btn goat-btn--pink" id="btnBotPresetDel" type="button" style="width:auto;padding:0 8px;">✕</button>
+          </div>
+        </div>
+        <button class="goat-btn goat-btn--violet" id="btnBotSpawn" type="button">Spawn / TP Bot</button>
+        <button class="goat-btn goat-btn--pink" id="btnBotRemove" type="button">Remove Bot</button>
+      </div>
+    </aside>
+
+    <!-- Окно BOT CAMERA (1-в-1 ServerStorage.Menu.BOTCamera) -->
+    <aside class="goat-win goat-win--bot is-hidden" id="winBotCamera">
+      <div class="goat-head">
+        <span class="goat-icon"><img class="goat-icon-img" src="./icons/4656685599.png" alt="" /></span>
+        <span class="goat-title">BOT CAMERA</span>
+        <button class="sel-close" id="btnBotBackFromCam" type="button" title="Back">←</button>
+      </div>
+      <div class="goat-stack">
+        <button class="goat-btn" id="btnCamBot1" type="button">Camera Bot 1 (FP)</button>
+        <button class="goat-btn" id="btnCamBot2" type="button">Camera Bot 2 (FP)</button>
+        <button class="goat-btn" id="btnCamBot3" type="button">Camera Bot 3 (FP)</button>
+        <button class="goat-btn goat-btn--pink" id="btnCamBotReset" type="button">Return to Player Camera</button>
+      </div>
+    </aside>
+
+    <div class="bot-edit-pill is-hidden" id="botEditPill">
+      <span id="botEditLabel">Editing: BOT 1</span>
+      <button type="button" id="btnBotEditBack">← Bot Menu</button>
+    </div>
+
+    <!-- Окно MORPH SETUP (8 цветных слотов + Reset Morph сверху + 1.0 Male/Female снизу) -->
+    <aside class="panel goat-panel is-hidden" id="panel">
+      <button class="goat-reset-top" id="clearAll" type="button">Reset Morph</button>
+      <div class="goat-head">
+        <span class="goat-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm-6 17c0-3.3 2.7-6 6-6s6 2.7 6 6v2H6v-2Z" />
+          </svg>
+        </span>
+        <span class="goat-title">MORPH SETUP</span>
+        <button class="sel-close sel-close--mobile" id="btnCloseSetup" type="button">×</button>
+      </div>
+      <div class="goat-view" id="viewSetup">
+        <div class="goat-cats" id="slots"></div>
+        <div class="goat-presets-row">
+          <button class="goat-pbtn" id="btnCustomPresets" type="button">Custom Presets</button>
+          <button class="goat-pbtn goat-pbtn--male" id="btnPresetMale" type="button">1.0 Male</button>
+          <button class="goat-pbtn goat-pbtn--female" id="btnPresetFemale" type="button">1.0 Female</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Окно Custom Presets (1-в-1 из ServerStorage.Menu.MorphComplex.PresetFrame) -->
+    <aside class="goat-win goat-win--presets is-hidden" id="presetFrame">
+      <div class="goat-head">
+        <span class="goat-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm-6 17c0-3.3 2.7-6 6-6s6 2.7 6 6v2H6v-2Z" />
+          </svg>
+        </span>
+        <span class="goat-title">Custom presets</span>
+      </div>
+      <div class="goat-stack">
+        <input class="goat-input" id="presetNameInput" type="text" maxlength="40" placeholder="Preset name..."
+          spellcheck="false" />
+        <div style="display:flex;gap:6px">
+          <button class="goat-btn" id="btnPresetSaveLocal" type="button" style="flex:1">Save Local</button>
+          <button class="goat-btn" id="btnPresetPublish" type="button" style="flex:1">Publish</button>
+        </div>
+      </div>
+      <div class="goat-stack preset-scroll" id="presetList"></div>
+    </aside>
+
+    <div class="morph-preview is-hidden" id="morphPreviewPopup">
+      <canvas id="morphPreviewCanvas" width="176" height="176"></canvas>
+      <div class="morph-preview__title" id="morphPreviewTitle"></div>
+    </div>
+
+    <!-- Окно CATALOG ACCESSORIES -->
+    <aside class="goat-win goat-win--wide is-hidden" id="winCatalogAcc" style="max-height:82vh;overflow-y:auto">
+      <div class="goat-head">
+        <span class="goat-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M7 4h10l2 4v12H5V8l2-4Zm2 4h6l-1-2h-4L9 8Z" />
+          </svg>
+        </span>
+        <span class="goat-title">CATALOG ACCESSORIES</span>
+      </div>
+      <div class="goat-stack" style="gap:8px">
+        <div class="goat-sub" style="font-size:11px;opacity:.8">Accessories (Hat / Hair / Back / Waist / etc.)</div>
+        <div style="display:flex;gap:6px">
+          <input id="accIdInput" class="goat-input" type="text" placeholder="Accessory ID (e.g. 607702162)"
+            spellcheck="false" style="flex:1;min-width:0" />
+          <button class="goat-btn" id="btnAddAcc" type="button">+ Add</button>
+          <button class="goat-btn" id="btnClearAccs" type="button">Clear</button>
+        </div>
+        <div id="accList" style="display:flex;flex-direction:column;gap:4px;max-height:140px;overflow-y:auto"></div>
+
+        <div class="goat-sub" style="font-size:11px;opacity:.8;margin-top:4px">Clothing &amp; Face (Roblox Asset ID)
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span style="width:52px;font-size:11px">Shirt</span>
+          <input id="catShirtInput" class="goat-input" type="text" placeholder="Shirt ID" spellcheck="false"
+            style="flex:1;min-width:0" />
+          <button class="goat-btn" id="btnApplyShirt" type="button">Set</button>
+          <button class="goat-btn" id="btnClearShirt" type="button">×</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span style="width:52px;font-size:11px">Pants</span>
+          <input id="catPantsInput" class="goat-input" type="text" placeholder="Pants ID" spellcheck="false"
+            style="flex:1;min-width:0" />
+          <button class="goat-btn" id="btnApplyPants" type="button">Set</button>
+          <button class="goat-btn" id="btnClearPants" type="button">×</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span style="width:52px;font-size:11px">T-Shirt</span>
+          <input id="catTshirtInput" class="goat-input" type="text" placeholder="T-Shirt ID" spellcheck="false"
+            style="flex:1;min-width:0" />
+          <button class="goat-btn" id="btnApplyTshirt" type="button">Set</button>
+          <button class="goat-btn" id="btnClearTshirt" type="button">×</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span style="width:52px;font-size:11px">Face</span>
+          <input id="catFaceInput" class="goat-input" type="text" placeholder="Face ID" spellcheck="false"
+            style="flex:1;min-width:0" />
+          <button class="goat-btn" id="btnApplyFace" type="button">Set</button>
+          <button class="goat-btn" id="btnClearFace" type="button">×</button>
+        </div>
+
+        <div class="goat-sub" style="font-size:11px;opacity:.8;margin-top:4px">R6 Body Type (CharacterMesh ID)</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <select id="catBodyPartSelect" class="goat-input" style="width:98px">
+            <option value="Torso">Torso</option>
+            <option value="LeftArm">LeftArm</option>
+            <option value="RightArm">RightArm</option>
+            <option value="LeftLeg">LeftLeg</option>
+            <option value="RightLeg">RightLeg</option>
+          </select>
+          <input id="catBodyAssetInput" class="goat-input" type="text" placeholder="Body Part ID" spellcheck="false"
+            style="flex:1;min-width:0" />
+          <button class="goat-btn" id="btnApplyBodyPart" type="button">Set</button>
+          <button class="goat-btn" id="btnResetBodyPart" type="button">Reset</button>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="goat-btn" id="btnCatMale" type="button" style="flex:1">1.0 Male</button>
+          <button class="goat-btn" id="btnCatFemale" type="button" style="flex:1">1.0 Female</button>
+        </div>
+        <div id="catStatus" style="font-size:11px;opacity:.85;min-height:14px"></div>
+      </div>
+    </aside>
+
+    <!-- Окно SELECTION (рядом слева от MORPH SETUP, красится в цвет категории, Search снизу) -->
+    <aside class="selection is-hidden" id="selectionPanel">
+      <div class="goat-head" id="selHead">
+        <button class="sel-back" id="selBack" type="button" aria-label="Back">←</button>
+        <span class="goat-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm-6 17c0-3.3 2.7-6 6-6s6 2.7 6 6v2H6v-2Z" />
+          </svg>
+        </span>
+        <span class="goat-title" id="selTitle">SELECTION</span>
+        <button class="sel-close" id="btnSelFavOnly" type="button" title="Favorites only" style="margin-left:auto;margin-right:4px;color:#ffd866;">☆</button>
+        <button class="sel-close sel-close--mobile" id="selClose" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="sel-list" id="selList"></div>
+      <div class="sel-search">
+        <input id="searchInput" type="search" placeholder="Search" spellcheck="false" />
+      </div>
+    </aside>
+
+    <section class="chat" id="chat">
+      <div class="chat__log" id="chatLog"></div>
+      <form class="chat__form" id="chatForm">
+        <input id="chatInput" maxlength="240" placeholder="Click or press / to chat" autocomplete="off"
+          spellcheck="false" />
+        <button type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path
+              d="M3.4 20.4l17.4-7.5a1 1 0 0 0 0-1.8L3.4 3.6a1 1 0 0 0-1.4 1.1l1.8 5.9 9.2 1.4-9.2 1.4-1.8 5.9a1 1 0 0 0 1.4 1.1Z" />
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Прицел ShiftLock / Первого лица -->
+    <div class="shiftlock-reticle is-hidden" id="shiftLockReticle"></div>
+
+    <div class="joy" id="joy" aria-label="Movement controls">
+      <div class="joy__knob" id="joyKnob"></div>
+    </div>
+    <button class="shiftlock-btn" id="btnShiftLock" type="button" aria-label="ShiftLock">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+        <circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="2" />
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+      </svg>
+    </button>
+    <button class="jump-btn" id="btnJump" type="button" aria-label="Jump">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+        <path d="M12 19V5m0 0l-6 6m6-6l6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- Smart Camera (Shift + P) -->
+    <aside class="goat-win is-hidden" id="smartCamPanel" style="left:16px;top:auto;bottom:16px;right:auto;transform:none;width:258px;z-index:55;">
+      <div class="goat-head">
+        <span class="goat-title" style="color:#7fe7ff">SMART CAMERA (Shift+P)</span>
+        <button class="sel-close" id="btnSmartCamClose" type="button" title="Close">×</button>
+      </div>
+      <div class="goat-stack" style="gap:6px;">
+        <div style="display:flex;gap:4px;">
+          <button class="goat-btn" id="btnSmartCamToggle" type="button" style="flex:1;">Smart Cam: OFF</button>
+          <button class="goat-btn" id="btnSmartCamLive" type="button" style="width:auto;padding:0 10px;">Live</button>
+        </div>
+        <label style="font-size:11px;opacity:.8;">Target (Player / Bots / Freecam / Players)</label>
+        <select class="goat-input" id="smartCamTarget"></select>
+        <label style="font-size:11px;opacity:.8;">Attach to Morph / Part</label>
+        <select class="goat-input" id="smartCamPart"></select>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;">
+          <button class="goat-btn smartcam-ang is-on" data-ang="follow" type="button" style="padding:4px 0;font-size:10px;">Smooth</button>
+          <button class="goat-btn smartcam-ang" data-ang="front" type="button" style="padding:4px 0;font-size:10px;">Front</button>
+          <button class="goat-btn smartcam-ang" data-ang="back" type="button" style="padding:4px 0;font-size:10px;">Back</button>
+          <button class="goat-btn smartcam-ang" data-ang="low" type="button" style="padding:4px 0;font-size:10px;">Low</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;">
+          <span style="width:42px;">Dist</span>
+          <input id="smartCamDist" type="range" min="0.6" max="12" step="0.1" value="3.2" style="flex:1;" />
+          <span id="smartCamDistVal" style="width:28px;text-align:right;">3.2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;">
+          <span style="width:42px;">FOV</span>
+          <input id="smartCamFov" type="range" min="35" max="100" step="1" value="70" style="flex:1;" />
+          <span id="smartCamFovVal" style="width:28px;text-align:right;">70</span>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <button class="goat-btn" id="btnSmartCamAutoOrbit" type="button" style="flex:1;">Auto-Orbit: OFF</button>
+          <button class="goat-btn goat-btn--pink" id="btnSmartCamReset" type="button" style="width:auto;padding:0 10px;">Reset</button>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,.12);margin-top:4px;padding-top:5px;display:flex;flex-direction:column;gap:4px;">
+          <label style="font-size:11px;opacity:.8;">Camera Presets (Keybind)</label>
+          <div style="display:flex;gap:3px;">
+            <input class="goat-input" id="camPresetName" maxlength="20" placeholder="Preset" spellcheck="false" style="flex:1;min-width:0;padding:3px 6px;font-size:11px;" />
+            <input class="goat-input" id="camPresetKey" maxlength="1" placeholder="Key" spellcheck="false" title="Single key (e.g. I, O, K, 1)" style="width:36px;padding:3px 4px;text-align:center;text-transform:uppercase;font-size:11px;" />
+            <button class="goat-btn goat-btn--violet" id="btnCamPresetSave" type="button" style="width:auto;padding:0 8px;font-size:11px;">Save</button>
+          </div>
+          <div id="camPresetList" style="display:flex;flex-direction:column;gap:3px;max-height:92px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Контекстное меню игрока при клике в 3D (1-в-1 StarterGui.SyncUI) -->
+    <div class="player-menu is-hidden" id="playerMenu">
+      <div class="player-menu__name" id="playerMenuName">INTERACT</div>
+      <button class="goat-btn player-menu__btn" id="btnPlayerSync" type="button">Request Sync</button>
+      <button class="goat-btn player-menu__btn" id="btnPlayerNametag" type="button">Hide Nametag</button>
+    </div>
+
+    <!-- Входящее приглашение в Sync (1-в-1 StarterGui.SyncRequestUI) -->
+    <div class="sync-modal is-hidden" id="syncInviteModal">
+      <div class="sync-modal__text" id="syncInviteText">Sync Request</div>
+      <div class="sync-modal__actions">
+        <button class="goat-btn sync-modal__accept" id="btnSyncAccept" type="button">Accept</button>
+        <button class="goat-btn sync-modal__decline" id="btnSyncDecline" type="button">Decline</button>
+      </div>
+    </div>
+
+    <!-- PrivateRoomSystem By Hellrey -->
+    <div class="room-dock is-hidden" id="roomDock">
+      <div class="room-card room-card--main">
+        <div class="room-card__head">
+          <span>PRIVATE ROOM</span>
+          <button class="sel-close" id="btnRoomMenuClose" type="button">×</button>
+        </div>
+        <button class="room-btn" id="btnRoomCreateOpen" type="button">Create Room</button>
+        <button class="room-btn" id="btnRoomTeleport" type="button">Teleport to Room</button>
+        <input class="room-input" id="roomInviteInput" list="roomOnlinePlayers" maxlength="24"
+          placeholder="Player Name..." spellcheck="false" />
+        <datalist id="roomOnlinePlayers"></datalist>
+        <button class="room-btn" id="btnRoomInvite" type="button">Invite Player</button>
+        <button class="room-btn room-btn--danger" id="btnRoomRemove" type="button">Remove Room</button>
+      </div>
+      <div class="room-card room-card--members">
+        <div class="room-card__head">
+          <span id="roomMembersTitle">Room Members</span>
+        </div>
+        <div class="room-members" id="roomMembersList">
+          <div class="room-empty">No active room</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-select is-hidden" id="roomSelectModal">
+      <div class="room-card__head">
+        <span>SELECT ROOM</span>
+        <button class="sel-close" id="btnRoomSelectClose" type="button">×</button>
+      </div>
+      <div class="room-select__row">
+        <button class="room-arrow" id="btnRoomPrev" type="button">◀</button>
+        <div class="room-select__label" id="roomSelectLabel">Comfy</div>
+        <button class="room-arrow" id="btnRoomNext" type="button">▶</button>
+      </div>
+      <button class="room-btn room-btn--confirm" id="btnRoomConfirm" type="button">Confirm</button>
+    </div>
+
+    <div class="sync-modal is-hidden" id="roomInviteModal">
+      <div class="sync-modal__text" id="roomInviteText">Player invites you to room</div>
+      <div class="sync-modal__actions">
+        <button class="goat-btn sync-modal__accept" id="btnRoomAccept" type="button">Accept</button>
+        <button class="goat-btn sync-modal__decline" id="btnRoomReject" type="button">Reject</button>
+      </div>
+    </div>
+
+    <!-- Плашка активного Sync / ожидания -->
+    <div class="sync-bar is-hidden" id="syncBar">
+      <span class="sync-bar__text" id="syncBarText">Sync</span>
+      <button class="goat-btn sync-bar__nudge" id="btnSyncCloser" type="button" title="Closer">◀</button>
+      <button class="goat-btn sync-bar__nudge" id="btnSyncFarther" type="button" title="Farther">▶</button>
+      <button class="goat-btn sync-bar__stop" id="btnSyncStop" type="button">Stop Sync</button>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('error', function (e) {
+      var d = document.createElement('pre');
+      d.style.cssText = 'position:fixed;inset:12px;z-index:9999;background:#2a0b14;color:#ffc9d3;padding:12px;border-radius:10px;overflow:auto;font:12px/1.4 monospace;white-space:pre-wrap;';
+      d.textContent = 'JS Error: ' + (e.message || e.type) + '\n' + (e.filename || '') + ':' + (e.lineno || '');
+      document.body.appendChild(d);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var d = document.createElement('pre');
+      d.style.cssText = 'position:fixed;inset:12px;z-index:9999;background:#2a0b14;color:#ffc9d3;padding:12px;border-radius:10px;overflow:auto;font:12px/1.4 monospace;white-space:pre-wrap;';
+      d.textContent = 'Promise Error: ' + (e.reason && e.reason.stack ? e.reason.stack : e.reason);
+      document.body.appendChild(d);
+    });
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+
+</html>

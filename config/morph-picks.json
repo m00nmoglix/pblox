@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": 2,
+  "note": "По одному морфу из каждой группы WowieMorphFrames. Слоты: 1 грудь, 2 попа, 3 киска, 4 хуи, 5 животы, 6 типы тела, 7-9 аксессуары.",
+  "groups": {
+    "1":  { "pick": "Chain (Silver)",                        "slot": "chest",  "kind": "affix" },
+    "2":  { "pick": "Blazi seat",                            "slot": "butt",   "kind": "affix" },
+    "3":  { "pick": "(Goat)Fuzz",                            "slot": "pussy",  "kind": "affix" },
+    "4":  { "pick": "Abomination",                           "slot": "dick",   "kind": "affix" },
+    "5":  { "pick": "1.0 Female (Oiled)",                    "slot": "belly",  "kind": "replacement" },
+    "6":  { "pick": "3.0",                                   "slot": "body",   "kind": "replacement" },
+    "7":  { "pick": "loincloth for slim/regular characters", "slot": "acc1",   "kind": "affix" },
+    "8":  { "pick": "Messy",                                 "slot": "acc2",   "kind": "affix" },
+    "9":  { "pick": "Collar",                                "slot": "acc3",   "kind": "affix" },
+    "10": { "pick": "Remove Glow",                           "slot": "flag",   "kind": "tombstone" }
+  }
+}

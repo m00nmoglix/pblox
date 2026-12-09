@@ -1,0 +1,30 @@
+{
+  "name": "morph-test-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env server/index.js",
+    "start": "node server/index.js",
+    "smoke": "node tools/smoke.mjs",
+    "test:converter": "node tools/test-converter.mjs",
+    "test:rbxm": "node tools/test-rbxm.mjs",
+    "test:sword": "node --test tools/test-sword.mjs",
+    "test:morph-uv": "node --test tools/test-morph-uv.mjs",
+    "test:account-appearance": "node --test tools/test-account-appearance.mjs",
+    "fetch-meshes": "node --env-file=.env tools/fetch-meshes.mjs",
+    "refetch-meshes": "node --env-file=.env tools/refetch-meshes.mjs",
+    "test": "node tools/test-converter.mjs && node tools/test-rbxm.mjs && node --test tools/test-sword.mjs tools/test-morph-uv.mjs tools/test-account-appearance.mjs && node tools/smoke.mjs"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "express": "^4.21.2",
+    "three": "^0.170.0",
+    "three-bvh-csg": "^0.0.16",
+    "three-csg-ts": "^3.2.0",
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "adm-zip": "^0.5.16"
+  }
+}
